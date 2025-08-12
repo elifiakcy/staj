@@ -1,0 +1,4 @@
+openai==1.35.10
+python-docx==1.1.2
+gradio==4.39.0
+numpy

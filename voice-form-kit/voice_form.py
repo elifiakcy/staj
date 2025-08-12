@@ -4,8 +4,6 @@ from datetime import datetime
 from glob import glob
 from typing import Dict, List, Set
 
-import sounddevice as sd
-from scipy.io.wavfile import write as wavwrite
 from docx import Document
 
 # ------------ Ayarlar ------------
@@ -63,6 +61,10 @@ def extract_placeholders(docx_path: str) -> Set[str]:
     return found
 
 def record_wav(seconds=RECORD_SECONDS, fs=SAMPLE_RATE, channels=CHANNELS):
+    # Lazy imports to avoid hard dependency when used from web UI
+    import sounddevice as sd  # type: ignore
+    from scipy.io.wavfile import write as wavwrite  # type: ignore
+
     print(f"🎤 {seconds} sn kayıt başlıyor... Konuşun.")
     data = sd.rec(int(seconds * fs), samplerate=fs, channels=channels, dtype='int16')
     sd.wait()
